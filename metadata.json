@@ -1,0 +1,6 @@
+{
+  "name": "Lakshmi Hospital - Multi-Speciality Healthcare",
+  "description": "Modern multi-speciality hospital landing page with instant appointment booking, doctor schedules, emergency care, medical departments, health packages, and patient care services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
