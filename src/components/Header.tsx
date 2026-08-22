@@ -40,12 +40,12 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header id="site-header" className="sticky top-0 z-40 w-full bg-white shadow-sm transition-all">
       {/* Top Emergency & Info Notification Bar */}
-      <div className="bg-slate-900 text-slate-100 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
+      <div className="bg-slate-900 text-slate-100 text-[11px] sm:text-xs py-2 px-3 sm:px-4 border-b border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           {/* Emergency Helplines */}
-          <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
-            <div className="flex items-center gap-1.5 font-medium text-rose-400 bg-rose-950/70 border border-rose-800/80 px-2.5 py-0.5 rounded-full animate-pulse">
-              <EmergencyIcon sx={{ fontSize: 16 }} className="text-rose-400" />
+          <div className="flex items-center gap-2 sm:gap-6 flex-wrap">
+            <div className="flex items-center gap-1 font-medium text-rose-400 bg-rose-950/80 border border-rose-800/80 px-2 py-0.5 rounded-full animate-pulse text-[11px] sm:text-xs">
+              <EmergencyIcon sx={{ fontSize: 14 }} className="text-rose-400 shrink-0" />
               <span>24x7 Emergency:</span>
               <a
                 href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`}
@@ -74,27 +74,27 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Primary Brand Navigation */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
         {/* Brand Logo & Tagline */}
         <a
           href="#home"
           onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
-          className="flex items-center gap-3 group text-left cursor-pointer"
+          className="flex items-center gap-2.5 sm:gap-3 group text-left cursor-pointer shrink-0"
           id="brand-logo-link"
         >
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-teal-700 to-cyan-600 flex items-center justify-center text-white shadow-md shadow-teal-700/20 group-hover:scale-105 transition-transform">
-            <LocalHospitalIcon sx={{ fontSize: 30 }} />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-teal-700 to-cyan-600 flex items-center justify-center text-white shadow-md shadow-teal-700/20 group-hover:scale-105 transition-transform shrink-0">
+            <LocalHospitalIcon sx={{ fontSize: 26 }} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 font-serif">
+            <div className="flex items-center gap-1.5">
+              <span className="text-lg sm:text-2xl font-bold tracking-tight text-slate-900 font-serif leading-none">
                 LAKSHMI <span className="text-teal-700">HOSPITAL</span>
               </span>
               <span className="hidden md:inline-flex text-[10px] uppercase font-bold tracking-wider bg-teal-50 text-teal-800 border border-teal-200 px-1.5 py-0.5 rounded">
                 NABH Ready
               </span>
             </div>
-            <p className="text-xs text-slate-500 font-medium tracking-wide">
+            <p className="text-[11px] sm:text-xs text-slate-500 font-medium tracking-wide">
               Multi-Speciality & Emergency Care
             </p>
           </div>
@@ -133,16 +133,15 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-3">
-
-          {/* Primary Book Appointment CTA */}
+        <div className="flex items-center gap-2">
+          {/* Primary Book Appointment CTA (Hidden on mobile < sm to avoid clutter; sticky mobile bar provides instant access) */}
           <button
             onClick={() => onOpenBooking()}
             id="header-book-appointment-btn"
-            className="flex items-center gap-2 bg-gradient-to-r from-teal-700 to-teal-800 hover:from-teal-800 hover:to-teal-900 text-white font-semibold px-4 sm:px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md transition cursor-pointer text-sm"
+            className="hidden sm:flex items-center gap-2 bg-gradient-to-r from-teal-700 to-teal-800 hover:from-teal-800 hover:to-teal-900 text-white font-semibold px-4 py-2.5 rounded-lg shadow-sm hover:shadow-md transition cursor-pointer text-xs sm:text-sm whitespace-nowrap"
           >
             <CalendarMonthIcon sx={{ fontSize: 18 }} />
-            <span className="whitespace-nowrap">Book Appointment</span>
+            <span>Book Appointment</span>
           </button>
 
           {/* Mobile Menu Toggle Button */}

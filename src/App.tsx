@@ -78,7 +78,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-teal-700 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-teal-700 selection:text-white pb-16 md:pb-0">
       {/* Header */}
       <Header
         onOpenBooking={() => handleOpenBooking()}
@@ -136,23 +136,23 @@ export default function App() {
       />
 
       {/* Sticky Mobile Floating Action Bar for rapid emergency / appointment booking */}
-      <div className="md:hidden fixed bottom-3 left-3 right-3 z-40 flex gap-2">
+      <div className="md:hidden fixed bottom-2.5 left-2.5 right-2.5 z-40 flex gap-2">
         <a
           href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`}
-          className="flex-1 bg-rose-700 hover:bg-rose-800 text-white font-bold py-3 px-2 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-lg border border-rose-600"
+          className="flex-1 bg-rose-700 hover:bg-rose-800 text-white font-bold py-3 px-2 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-xl border border-rose-600/80 active:scale-98 transition-transform"
           id="mobile-sticky-emergency"
         >
-          <EmergencyIcon sx={{ fontSize: 16 }} className="animate-pulse" />
-          <span>24/7 Emergency</span>
+          <EmergencyIcon sx={{ fontSize: 18 }} className="animate-pulse shrink-0" />
+          <span className="truncate">24/7 Emergency</span>
         </a>
 
         <button
           onClick={() => handleOpenBooking()}
-          className="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 px-2 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-lg border border-teal-600 cursor-pointer"
+          className="flex-1 bg-teal-700 hover:bg-teal-800 text-white font-bold py-3 px-2 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-xl border border-teal-600/80 active:scale-98 transition-transform cursor-pointer"
           id="mobile-sticky-book"
         >
-          <CalendarMonthIcon sx={{ fontSize: 16 }} />
-          <span>Book OPD</span>
+          <CalendarMonthIcon sx={{ fontSize: 18 }} className="shrink-0" />
+          <span className="truncate">Book OPD Visit</span>
         </button>
       </div>
 

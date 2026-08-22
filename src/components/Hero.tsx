@@ -84,7 +84,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
             </p>
 
             {/* Quick Benefits Bullet Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-left max-w-xl mx-auto lg:mx-0">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-left max-w-xl mx-auto lg:mx-0">
               <div className="flex items-start gap-2 bg-white/90 p-2.5 rounded-lg border border-slate-200/70 shadow-2xs">
                 <CheckCircleIcon sx={{ fontSize: 18 }} className="text-teal-600 shrink-0 mt-0.5" />
                 <div className="text-xs">
@@ -111,11 +111,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
             </div>
 
             {/* Quick action buttons & Emergency phone link */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-3">
               <button
                 onClick={() => onOpenBooking()}
                 id="hero-primary-book-btn"
-                className="bg-teal-700 hover:bg-teal-800 text-white font-bold text-base px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                className="bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <CalendarMonthIcon />
                 <span>Book Appointment Online</span>
@@ -124,7 +124,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
               <a
                 href={`tel:${HOSPITAL_INFO.emergencyPhone.replace(/\s+/g, '')}`}
                 id="hero-emergency-call-btn"
-                className="bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold text-sm px-5 py-3.5 rounded-xl transition flex items-center gap-2"
+                className="bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition flex items-center justify-center gap-2"
               >
                 <PhoneInTalkIcon className="text-rose-600 animate-bounce" />
                 <span>Emergency: {HOSPITAL_INFO.emergencyPhone}</span>
@@ -132,7 +132,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
             </div>
 
             {/* Hospital Key Metric Counters */}
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-200/80">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-slate-200/80">
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-teal-800 font-serif">36+</div>
                 <div className="text-xs text-slate-500 font-medium">Years Service</div>
@@ -145,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
                 <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-serif">45+</div>
                 <div className="text-xs text-slate-500 font-medium">Super Specialists</div>
               </div>
-              <div className="hidden sm:block">
+              <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-emerald-700 font-serif">98.6%</div>
                 <div className="text-xs text-slate-500 font-medium">Satisfaction</div>
               </div>
@@ -157,20 +157,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
             <div className="bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
               {/* Card Header & Service Mode Tabs */}
               <div className="bg-slate-900 text-white p-4">
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <h3 className="font-bold text-sm sm:text-base tracking-tight">
+                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                    <h3 className="font-bold text-xs sm:text-base tracking-tight leading-tight">
                       Instant OPD & Consultation Booking
                     </h3>
                   </div>
-                  <span className="text-[11px] bg-slate-800 text-teal-300 font-medium px-2 py-0.5 rounded border border-slate-700">
-                    Live Slot Booking
+                  <span className="text-[10px] sm:text-[11px] bg-slate-800 text-teal-300 font-medium px-2 py-0.5 rounded border border-slate-700 shrink-0">
+                    Live Slots
                   </span>
                 </div>
 
                 {/* Service Mode Selector Tabs */}
-                <div className="grid grid-cols-3 gap-1 bg-slate-800/90 p-1 rounded-lg text-xs font-semibold">
+                <div className="grid grid-cols-3 gap-1 bg-slate-800/90 p-1 rounded-lg text-[10px] sm:text-xs font-semibold">
                   <button
                     type="button"
                     onClick={() => setActiveTab('opd')}
@@ -180,8 +180,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
                       }`}
                     id="hero-tab-opd"
                   >
-                    <LocalHospitalIcon sx={{ fontSize: 15 }} />
-                    <span>In-Hospital</span>
+                    <LocalHospitalIcon sx={{ fontSize: 14 }} className="shrink-0" />
+                    <span className="truncate">In-Hospital</span>
                   </button>
 
                   <button
@@ -193,8 +193,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
                       }`}
                     id="hero-tab-video"
                   >
-                    <VideoCameraFrontIcon sx={{ fontSize: 15 }} />
-                    <span>Video Tele-OPD</span>
+                    <VideoCameraFrontIcon sx={{ fontSize: 14 }} className="shrink-0" />
+                    <span className="truncate">Video OPD</span>
                   </button>
 
                   <button
@@ -206,8 +206,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onOpenAmbulance }) =>
                       }`}
                     id="hero-tab-package"
                   >
-                    <BiotechIcon sx={{ fontSize: 15 }} />
-                    <span>Health Package</span>
+                    <BiotechIcon sx={{ fontSize: 14 }} className="shrink-0" />
+                    <span className="truncate">Checkups</span>
                   </button>
                 </div>
               </div>

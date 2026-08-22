@@ -173,21 +173,35 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ onBookDoctor }) 
               >
                 <div>
                   {/* Top Doctor Profile Info */}
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="relative shrink-0">
-                      <img
-                        src={doc.image}
-                        alt={doc.name}
-                        referrerPolicy="no-referrer"
-                        className="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl object-cover border-2 border-teal-100 shadow-xs"
-                      />
-                      <div className="absolute -bottom-1.5 -right-1.5 bg-emerald-600 text-white rounded-full p-0.5" title="Verified Consultant">
-                        <VerifiedUserIcon sx={{ fontSize: 16 }} />
+                  <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4">
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                      <div className="relative shrink-0">
+                        <img
+                          src={doc.image}
+                          alt={doc.name}
+                          referrerPolicy="no-referrer"
+                          className="w-16 h-16 sm:w-22 sm:h-22 rounded-2xl object-cover border-2 border-teal-100 shadow-xs"
+                        />
+                        <div className="absolute -bottom-1 -right-1 bg-emerald-600 text-white rounded-full p-0.5" title="Verified Consultant">
+                          <VerifiedUserIcon sx={{ fontSize: 14 }} />
+                        </div>
+                      </div>
+
+                      <div className="sm:hidden flex-1 min-w-0">
+                        <h3 className="text-base font-bold text-slate-900 font-serif leading-tight">
+                          {doc.name}
+                        </h3>
+                        <p className="text-xs font-bold text-teal-800">{doc.specialtyName}</p>
+                        <div className="flex items-center gap-1 bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold px-2 py-0.5 rounded-full w-fit mt-1">
+                          <StarIcon sx={{ fontSize: 13 }} className="text-amber-500" />
+                          <span>{doc.rating}</span>
+                          <span className="text-[10px] text-slate-400 font-normal">({doc.reviewCount})</span>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
+                    <div className="flex-1 min-w-0 w-full">
+                      <div className="hidden sm:flex items-center justify-between gap-2">
                         <h3 className="text-base sm:text-lg font-bold text-slate-900 font-serif leading-tight">
                           {doc.name}
                         </h3>
@@ -198,15 +212,15 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ onBookDoctor }) 
                         </div>
                       </div>
 
-                      <p className="text-xs font-bold text-teal-800 mt-0.5">{doc.specialtyName}</p>
+                      <p className="hidden sm:block text-xs font-bold text-teal-800 mt-0.5">{doc.specialtyName}</p>
                       <p className="text-xs text-slate-500 mt-0.5 truncate">{doc.qualification}</p>
 
-                      <div className="flex items-center gap-3 text-xs text-slate-600 mt-2">
-                        <span className="font-semibold text-slate-800">{doc.experience}+ Years Exp</span>
+                      <div className="flex items-center gap-2 sm:gap-3 text-xs text-slate-600 mt-1.5 flex-wrap">
+                        <span className="font-semibold text-slate-800">{doc.experience}+ Yrs Exp</span>
                         <span>•</span>
                         <span className="flex items-center gap-1">
                           <LanguageIcon sx={{ fontSize: 13 }} className="text-slate-400" />
-                          <span>{doc.languages.join(', ')}</span>
+                          <span className="truncate">{doc.languages.join(', ')}</span>
                         </span>
                       </div>
                     </div>
@@ -267,23 +281,21 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ onBookDoctor }) 
                 </div>
 
                 {/* Bottom Fee & Primary Booking CTA */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div className="pt-3 border-t border-slate-100 flex flex-row items-center justify-between gap-2">
                   <div>
                     <span className="text-[10px] text-slate-400 uppercase tracking-wider block">OPD Fee</span>
                     <span className="text-base font-extrabold text-slate-900">₹{doc.consultationFee}</span>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onBookDoctor(doc.id)}
-                      className="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition flex items-center gap-1.5 cursor-pointer"
-                      id={`book-doctor-btn-${doc.id}`}
-                    >
-                      <CalendarMonthIcon sx={{ fontSize: 16 }} />
-                      <span>Book Appointment</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onBookDoctor(doc.id)}
+                    className="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer"
+                    id={`book-doctor-btn-${doc.id}`}
+                  >
+                    <CalendarMonthIcon sx={{ fontSize: 16 }} />
+                    <span>Book Appointment</span>
+                  </button>
                 </div>
               </div>
             ))}
